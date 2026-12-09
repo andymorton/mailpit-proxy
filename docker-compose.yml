@@ -1,0 +1,17 @@
+# The proxy next to Mailpit. Send SES or SendGrid API calls to http://localhost:8091,
+# and read the mail at http://localhost:8025.
+services:
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "8025:8025" # web UI and API
+      - "1025:1025" # SMTP
+  proxy:
+    build: .
+    environment:
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+    ports:
+      - "8091:8091"
+    depends_on:
+      - mailpit
